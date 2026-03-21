@@ -1,73 +1,46 @@
-# React + TypeScript + Vite
+# Gestionale Salone — Gestione clienti e schede colore per parrucchieri
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+App web PWA per la gestione delle schede clienti di un salone, con anagrafica, scheda colore e foto risultato.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Setup Supabase
 
-## React Compiler
+1. Crea un account gratuito su [supabase.com](https://supabase.com)
+2. Crea un nuovo progetto
+3. Vai nel **SQL Editor** e incolla il contenuto di `supabase-schema.sql`, poi clicca **Run**
+4. Vai in **Authentication → Users → Add user** e crea:
+   - Email: `admin@salone.it`
+   - Password: `hairtrend12`
+5. Copia **Project URL** e **anon key** da **Settings → API**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Installazione locale
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+cp .env.example .env
+# Modifica .env con il tuo Project URL e anon key
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Deploy su Vercel
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Pusha il progetto su GitHub
+2. Vai su [vercel.com](https://vercel.com) e importa il repo
+3. Aggiungi le variabili d'ambiente:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+4. Il deploy è automatico ad ogni push
+
+---
+
+## Accesso
+
+- **Password:** `hairtrend12`
+- Vai su `/login` e inserisci la password
+
+L'app si può installare sulla home screen del telefono come PWA: apri nel browser mobile e seleziona **"Aggiungi alla schermata Home"**.
